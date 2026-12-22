@@ -72,7 +72,8 @@ Membership::Membership(int id,
         throw std::invalid_argument("Membership price must not be negative");
 }
 
-int Membership::id() const noexcept { return id_; }\nstd::string Membership::kind() const { return "Абонемент"; }
+int Membership::id() const noexcept { return id_; }
+std::string Membership::kind() const { return "Абонемент"; }
 const std::string& Membership::owner() const noexcept { return owner_; }
 const std::string& Membership::type() const noexcept { return type_; }
 Date Membership::startDate() const noexcept { return startDate_; }
