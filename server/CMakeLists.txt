@@ -28,3 +28,7 @@ enable_testing()
 add_executable(membership_tests tests/membership_tests.cpp)
 target_link_libraries(membership_tests PRIVATE fitness_domain)
 add_test(NAME membership_tests COMMAND membership_tests)
+
+add_executable(repository_tests tests/repository_tests.cpp)
+target_link_libraries(repository_tests PRIVATE fitness_domain)
+add_test(NAME repository_tests COMMAND repository_tests)
