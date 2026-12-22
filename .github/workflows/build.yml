@@ -1,0 +1,33 @@
+name: build
+on:
+  push:
+    branches: [main, feature/server, feature/client]
+  pull_request:
+    branches: [main]
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y cmake g++
+      - name: Configure
+        run: cmake -S server -B server/build -DCMAKE_BUILD_TYPE=Release -DFITNESS_BUILD_HTTP_API=ON
+      - name: Build
+        run: cmake --build server/build --parallel
+      - name: Test
+        run: ctest --test-dir server/build --output-on-failure
+  client:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+        working-directory: client
+      - run: npm run build
+        working-directory: client
