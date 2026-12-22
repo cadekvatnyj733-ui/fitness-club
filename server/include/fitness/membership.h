@@ -1,6 +1,7 @@
 #pragma once
 
-#include <string>\n#include "fitness/club_entity.h"
+#include "fitness/club_entity.h"
+#include <string>
 
 namespace fitness {
 
@@ -24,7 +25,8 @@ public:
                int visitsLeft,
                double price);
 
-    [[nodiscard]] int id() const noexcept override;\n    [[nodiscard]] std::string kind() const override;
+    [[nodiscard]] int id() const noexcept override;
+    [[nodiscard]] std::string kind() const override;
     [[nodiscard]] const std::string& owner() const noexcept;
     [[nodiscard]] const std::string& type() const noexcept;
     [[nodiscard]] Date startDate() const noexcept;
