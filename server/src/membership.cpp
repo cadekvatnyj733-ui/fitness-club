@@ -1,6 +1,7 @@
 #include "fitness/membership.h"
 
 #include <iomanip>
+#include <ostream>
 #include <cmath>
 #include <sstream>
 #include <stdexcept>
@@ -113,6 +114,12 @@ std::string Membership::describe() const {
         << " | Посещения: " << visitsLeft_ << '/' << visitsTotal_
         << " | Цена: " << std::fixed << std::setprecision(2) << price_;
     return out.str();
+}
+
+bool operator==(const Membership& lhs, const Membership& rhs) noexcept { return lhs.id() == rhs.id(); }
+
+std::ostream& operator<<(std::ostream& out, const Membership& membership) {
+    return out << membership.describe();
 }
 
 } // namespace fitness
