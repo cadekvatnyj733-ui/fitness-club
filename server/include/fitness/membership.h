@@ -1,6 +1,7 @@
 #pragma once
 
 #include "fitness/club_entity.h"
+#include <iosfwd>
 #include <string>
 
 namespace fitness {
@@ -40,6 +41,9 @@ public:
     bool useVisit(Date today);
     bool returnVisit();
     [[nodiscard]] std::string describe() const override;
+
+friend bool operator==(const Membership& lhs, const Membership& rhs) noexcept;
+    friend std::ostream& operator<<(std::ostream& out, const Membership& membership);
 
 private:
     int id_;
