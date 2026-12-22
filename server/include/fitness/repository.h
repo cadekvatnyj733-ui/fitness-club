@@ -1,6 +1,7 @@
 #pragma once
 #include "fitness/errors.h"
 #include <algorithm>
+#include <utility>
 #include <concepts>
 #include <memory>
 #include <vector>
@@ -38,7 +39,7 @@ public:
     std::vector<std::shared_ptr<T>> all() const override { return items_; }
     bool remove(int id) override {
         auto old = items_.size();
-        std::erase_if(items_, [id](const auto& item) { return item->id() == id; });
+        items_.erase(std::remove_if(items_.begin(), items_.end(), [id](const auto& item) { return item->id() == id; }), items_.end());
         return old != items_.size();
     }
 };
