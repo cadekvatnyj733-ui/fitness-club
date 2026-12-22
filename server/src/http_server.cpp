@@ -6,6 +6,7 @@
 #include <httplib.h>
 #include <nlohmann/json.hpp>
 #include <memory>
+#include <cstdio>
 #include <string>
 
 using json = nlohmann::json;
