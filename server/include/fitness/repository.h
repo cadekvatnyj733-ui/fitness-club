@@ -4,6 +4,7 @@
 #include <utility>
 #include <concepts>
 #include <memory>
+#include <ranges>
 #include <vector>
 
 namespace fitness {
@@ -32,14 +33,15 @@ public:
         items_.push_back(std::move(item));
     }
     std::shared_ptr<T> findById(int id) const override {
-        auto it = std::find_if(items_.begin(), items_.end(),
+        auto it = std::ranges::find_if(items_,
             [id](const auto& item) { return item->id() == id; });
         return it == items_.end() ? nullptr : *it;
     }
     std::vector<std::shared_ptr<T>> all() const override { return items_; }
     bool remove(int id) override {
         auto old = items_.size();
-        items_.erase(std::remove_if(items_.begin(), items_.end(), [id](const auto& item) { return item->id() == id; }), items_.end());
+        auto remaining = std::ranges::remove_if(items_, [id](const auto& item) { return item->id() == id; });
+        items_.erase(remaining.begin(), remaining.end());
         return old != items_.size();
     }
 };
