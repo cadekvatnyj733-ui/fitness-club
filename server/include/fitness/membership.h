@@ -1,6 +1,6 @@
 #pragma once
 
-#include <string>
+#include <string>\n#include "fitness/club_entity.h"
 
 namespace fitness {
 
@@ -13,7 +13,7 @@ struct Date {
     [[nodiscard]] std::string toString() const;
 };
 
-class Membership {
+class Membership final : public ClubEntity {
 public:
     Membership(int id,
                std::string owner,
@@ -24,7 +24,7 @@ public:
                int visitsLeft,
                double price);
 
-    [[nodiscard]] int id() const noexcept;
+    [[nodiscard]] int id() const noexcept override;\n    [[nodiscard]] std::string kind() const override;
     [[nodiscard]] const std::string& owner() const noexcept;
     [[nodiscard]] const std::string& type() const noexcept;
     [[nodiscard]] Date startDate() const noexcept;
@@ -37,7 +37,7 @@ public:
     [[nodiscard]] bool isActive(Date today) const;
     bool useVisit(Date today);
     bool returnVisit();
-    [[nodiscard]] std::string describe() const;
+    [[nodiscard]] std::string describe() const override;
 
 private:
     int id_;
