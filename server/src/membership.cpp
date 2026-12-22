@@ -1,6 +1,7 @@
 #include "fitness/membership.h"
 
 #include <iomanip>
+#include <cmath>
 #include <sstream>
 #include <stdexcept>
 #include <utility>
@@ -68,7 +69,7 @@ Membership::Membership(int id,
         throw std::invalid_argument("Membership end date must not precede start date");
     if (visitsTotal_ < 0 || visitsLeft_ < 0 || visitsLeft_ > visitsTotal_)
         throw std::invalid_argument("Invalid membership visit counters");
-    if (price_ < 0.0)
+    if (!std::isfinite(price_) || price_ < 0.0)
         throw std::invalid_argument("Membership price must not be negative");
 }
 
