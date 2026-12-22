@@ -24,3 +24,7 @@ else()
 endif()
 
 enable_testing()
+
+add_executable(membership_tests tests/membership_tests.cpp)
+target_link_libraries(membership_tests PRIVATE fitness_domain)
+add_test(NAME membership_tests COMMAND membership_tests)
