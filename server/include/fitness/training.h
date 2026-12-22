@@ -1,6 +1,7 @@
 #pragma once
 
 #include "fitness/club_entity.h"
+#include <stdexcept>
 #include <string>
 #include <utility>
 
@@ -10,7 +11,10 @@ class Training final : public ClubEntity {
 public:
     Training(int id, std::string title, std::string coach, int durationMinutes)
         : id_(id), title_(std::move(title)), coach_(std::move(coach)),
-          durationMinutes_(durationMinutes) {}
+          durationMinutes_(durationMinutes) {
+        if (id_ <= 0 || title_.empty() || coach_.empty() || durationMinutes_ <= 0)
+            throw std::invalid_argument("Invalid training data");
+    }
 
     [[nodiscard]] int id() const noexcept override { return id_; }
     [[nodiscard]] std::string kind() const override { return "Тренировка"; }
