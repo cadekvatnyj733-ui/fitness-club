@@ -1,0 +1,26 @@
+cmake_minimum_required(VERSION 3.16)
+project(FitnessClubServer VERSION 1.0.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_library(fitness_domain
+    src/membership.cpp
+)
+target_include_directories(fitness_domain PUBLIC include)
+
+add_executable(fitness_server
+    src/main.cpp
+)
+target_link_libraries(fitness_server PRIVATE fitness_domain)
+
+if(MSVC)
+    target_compile_options(fitness_domain PRIVATE /W4 /permissive-)
+    target_compile_options(fitness_server PRIVATE /W4 /permissive-)
+else()
+    target_compile_options(fitness_domain PRIVATE -Wall -Wextra -Wpedantic)
+    target_compile_options(fitness_server PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
+enable_testing()
